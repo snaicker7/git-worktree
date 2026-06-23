@@ -26,3 +26,24 @@ To demonstrate `git worktree` with two branches, we ran the following commands f
    ```powershell
    git worktree list
    ```
+
+## How to Remove Worktrees
+
+When you are done working on a branch and want to clean up the worktree, you can remove it:
+
+1. **Remove a Worktree**:
+   ```powershell
+   git worktree remove ../git-worktree-alpha
+   ```
+   *This deletes the folder and cleans up Git's internal tracking references.*
+
+2. **Force Remove (with uncommitted changes)**:
+   ```powershell
+   git worktree remove -f ../git-worktree-alpha
+   ```
+
+3. **Prune Dead Worktrees**:
+   If you manually deleted a worktree directory (e.g., via File Explorer) instead of using `git worktree remove`, clean up the stale references in Git using:
+   ```powershell
+   git worktree prune
+   ```
